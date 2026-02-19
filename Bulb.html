@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript</title>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0%;
+        }
+
+
+        #circle {
+            height: 50vh;
+            width: 50vh;
+            background-color: black;
+            border-radius: 50vh;
+            margin: 7vh 75vh;
+            border: 1px solid black;
+        }
+
+        button {
+            height: 10vh;
+            width: 20vh;
+            border-radius: 3vh;
+            font-size: 4vh;
+            /* margin:15vh 60vh ; */
+            background-color: white;
+            margin: 0vh 91vh;
+            position: absolute;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <div id="box">  
+        <h1>Heloo</h1>
+        <h1>Helloooooo</h1>
+    </div> -->
+    <div id="circle"></div>
+    <button>ON/OFF</button>
+
+    <script>
+
+        // var a = document.querySelector("#box")
+        // let count=1
+        // a.addEventListener("click",function(){
+        //     count++;
+        //     if(count%2==0){
+        //     a.textContent="hii"
+        //     a.style.color="red"
+        //     a.style.fontSize="100px"
+        //     }
+        //     else{
+        //         a.textContent="Helloo"
+        //         a.style="null"
+        //     }
+        // })
+        // a.innerHTML = "<h6> Hayee </h6>"
+        // a.style.color = "red"
+        // a.style.backgroundColor = "blue"
+        // a.style.padding = "30px"
+
+        var circle = document.querySelector("#circle")
+        var btn = document.querySelector("button")
+        var a = 0
+
+        btn.addEventListener("click", function () {
+            if (a == 0) {
+                circle.style.backgroundColor = "yellow"
+                a = 1
+            }
+            else {
+                circle.style.backgroundColor = "black"
+                a = 0
+            }
+        })
+    </script>
+</body>
+
+</html>

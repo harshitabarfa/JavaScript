@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form id="registrationForm">
+        <label>Full Name:</label><br>
+        <input type="text" id="fullName"><br><br>
+
+        <label>Email:</label><br>
+        <input type="text" id="email"><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password"><br><br>
+
+        <label>Confirm Password:</label><br>
+        <input type="password" id="confirmPassword"><br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="text" id="phone"><br><br>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other<br><br>
+
+        <input type="checkbox" id="terms"> I agree to the Terms & Conditions<br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="errorMessages" class="error"></div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const phone = document.getElementById("phone").value.trim();
+            const genderSelected = document.querySelector('input[name="gender"]:checked');
+            const termsChecked = document.getElementById("terms").checked;
+
+            let errors = [];
+
+            if (name.length < 3) {
+                errors.push("Full Name must be at least 3 characters long.");
+            }
+
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!emailPattern.test(email)) {
+                errors.push("Please enter a valid email address.");
+            }
+
+            if (password.length < 6) {
+                errors.push("Password must be at least 6 characters long.");
+            }
+
+            if (password !== confirmPassword) {
+                errors.push("Passwords do not match.");
+            }
+
+            const phonePattern = /^[0-9]{10}$/;
+            if (!phonePattern.test(phone)) {
+                errors.push("Phone number must be exactly 10 digits.");
+            }
+
+            if (!genderSelected) {
+                errors.push("Please select your gender.");
+            }
+
+            if (!termsChecked) {
+                errors.push("You must agree to the terms and conditions.");
+            }
+
+            const errorDiv = document.getElementById("errorMessages");
+            if (errors.length > 0) {
+                errorDiv.innerHTML = "<ul><li>" + errors.join("</li><li>") + "</li></ul>";
+            } else {
+                errorDiv.innerHTML = "";
+                alert("Registration Successful!");
+                document.getElementById("registrationForm").reset();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

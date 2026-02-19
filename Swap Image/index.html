@@ -1,0 +1,45 @@
+<!-- 2. Create a page with two images and a button. when the button is clicked swap the source attribute of the images -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Swap</title>
+    <style>
+        img {
+            max-width: 200px;
+            margin: 10px;
+        }
+
+        button {
+            margin: 10px;
+            margin-left: 150px;
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid black;
+            background-color: rgba(95, 158, 160, 0.527);
+        }
+    </style>
+</head>
+
+<body>
+    <img id="img1" src="Image1.jpeg" alt="Image 1">
+    <img id="img2" src="Image2.jpeg" alt="Image 2"><br>
+    <button onclick="swapImages()">Swap Images</button>
+
+    <script>
+        function swapImages() {
+            let img1 = document.querySelector("#img1");
+            let img2 = document.querySelector("#img2");
+            let tempSrc = img1.src;
+            img1.src = img2.src;
+            img2.src = tempSrc;
+        }
+    </script>
+
+</body>
+
+</html>

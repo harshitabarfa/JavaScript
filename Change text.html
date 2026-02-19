@@ -1,0 +1,58 @@
+<!-- 1. Create an html page with a button. when the button is clicked, change the text of paragraph element  -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragraph change</title>
+
+    <style>
+        div{
+            background-color: rgba(95, 158, 160, 0.486);
+            padding: 10px;
+        }
+
+        #para {
+            text-align: center;
+            color: palevioletred;
+            font-size: 20px;
+        }
+
+        #btn {
+            margin-left: 46%;
+            padding: 8px;
+            border: 1px solid palevioletred;
+            border-radius: 15px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <p id="para">Hayeee! My Name Is Harshita.</p>
+        <button id="btn">Change text</button>
+    </div>
+
+    <script>
+        var para = document.querySelector("#para")
+        var btn = document.querySelector("#btn")
+        var count = 1
+
+        btn.addEventListener("click", function () {
+            count++;
+            if (count % 2 == 0) {
+                para.textContent = "And Your Name Is ??"
+            }
+            else {
+                para.textContent = "Hayeee! My name is harshita"
+                para.style = "null"
+            }
+        })
+    </script>
+</body>
+
+</html>

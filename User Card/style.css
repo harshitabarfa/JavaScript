@@ -1,0 +1,87 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+}
+
+.cardContainer {
+  display: flex;
+  font-size: 2rem;
+  transition: opacity 1s;
+}
+
+.userCard {
+  width: 300px;
+  padding: 20px;
+  background: linear-gradient(#deff71, #5f97ff);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+  margin: 20px;
+}
+
+.other::before {
+  width: 100%;
+  position: absolute;
+  top: -4rem;
+
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.other {
+  transform: scale(0.8) translateY(1rem);
+}
+
+.userCard:hover {
+  transform: translateY(-5px);
+}
+
+.userCard img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.userCard h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.userCard .Email {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.userCard .Btn {
+  padding: 5px 16px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 8px;
+  font-size: 23px;
+}
+
+.userCard .Btn:hover {
+  background-color: #45a049;
+}

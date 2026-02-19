@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <p id="result"></p>
+    <script>
+        function outer() {
+            let msg = "Outer";
+            function inner() {
+                document.getElementById("result").innerHTML = msg;
+            }
+            inner();
+        }
+        outer();
+    </script>
+</body>
+
+</html>
